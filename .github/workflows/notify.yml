@@ -1,0 +1,12 @@
+name: Discord Notification
+on: [push] # This triggers it every time you save/push code
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a custom message
+        uses: tsickert/discord-webhook@v6.0.0
+        with:
+          webhook-url: ${{ secrets.DISCORD_WEBHOOK }}
+          content: "poo"
